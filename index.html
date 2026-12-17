@@ -40,11 +40,11 @@ section{padding:56px 0}
 .btn.accent:hover{background:#873D26}
 .bar{position:sticky;top:0;z-index:60;background:rgba(242,237,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar-in{display:flex;align-items:center;gap:14px;height:58px;max-width:680px;margin:0 auto;padding:0 20px}
-.brand{font-family:var(--serif);font-size:23px;font-weight:700;text-decoration:none;letter-spacing:0}
+.brand{font-family:var(--serif);font-size:23px;font-weight:700;text-decoration:none;letter-spacing:0;display:inline-flex;align-items:center;min-height:44px}
 .bar nav{display:flex;gap:16px;margin-inline-start:auto}
-.bar nav a{font-size:14px;color:var(--muted);text-decoration:none}
+.bar nav a{font-size:14px;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .bar nav a:hover{color:var(--ink)}
-.bar .btn{min-height:38px;padding:0 14px;font-size:13.5px}
+.bar .btn{min-height:44px;padding:0 14px;font-size:13.5px}
 @media(max-width:420px){.bar nav{display:none}}
 .hero{position:relative;overflow:hidden;padding:0;background:#151210}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.66) contrast(1.05)}
@@ -111,7 +111,7 @@ form .btn{width:100%;margin-top:4px}
 .visit dl{margin:0;display:grid;gap:14px}
 .visit dt{font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:2px}
 .visit dd{margin:0;font-size:15.5px}
-.visit a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.visit a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);display:inline-flex;align-items:center;min-height:44px}
 .visit a:hover{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:14px;color:var(--muted)}
 footer .fw{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -236,7 +236,7 @@ footer a{display:block;line-height:44px;padding:0 2px}
     </div>
     <form id="book">
       <div class="field"><label for="n">الاسم</label><input id="n" name="n" required autocomplete="name" placeholder="اسمك"></div>
-      <div class="field"><label for="p">الموبايل</label><input id="p" name="p" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="p">الموبايل</label><input id="p" name="p" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ()-]{8,16}" placeholder="01xxxxxxxxx"></div>
       <div class="two">
         <div class="field"><label for="d">تاريخ الوصول (يوم/شهر/سنة)</label><input id="d" name="d" type="date" required></div>
         <div class="field"><label for="l">عدد الليالي</label><input id="l" name="l" type="number" min="2" max="60" value="2" required></div>
@@ -245,7 +245,7 @@ footer a{display:block;line-height:44px;padding:0 2px}
       <button class="btn accent" type="submit">ابعت طلب الحجز على واتساب</button>
       <p class="form-note">الأيام الفاضية: البيت متاح طول السنة ما عدا آخر أسبوع في ديسمبر. ابعت التاريخ في الفورم وهنرد عليك في أقل من ساعة نأكدلك فاضي ولا محجوز.</p>
     </form>
-    <div class="sent" id="sent">طلبك اتكتب في واتساب. لو الصفحة مفتحتش لوحدها، اضغط على رقم التليفون تحت وابعت الرسالة.</div>
+    <div class="sent" id="sent" role="status" aria-live="polite">طلبك اتكتب في واتساب. لو الصفحة مفتحتش لوحدها، اضغط على رقم التليفون تحت وابعت الرسالة.</div>
   </div>
 </section>
 
@@ -296,6 +296,9 @@ footer a{display:block;line-height:44px;padding:0 2px}
   }
   var f=document.getElementById('book');
   if(f){
+  var de=document.getElementById('d');
+  if(de&&!de.min){var t=new Date();de.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
       var v=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
