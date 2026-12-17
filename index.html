@@ -298,10 +298,10 @@ footer b{font-family:var(--serif);font-size:18px;color:var(--ink)}
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
       var v=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
+      var toAr=function(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
       var arDate=function(iso){
         var p=String(iso||'').split('-'); if(p.length!==3) return iso||'';
         var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-        var toAr=function(x){return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
         var mon=m[parseInt(p[1],10)-1]; if(!mon) return iso;
         return toAr(parseInt(p[2],10))+' '+mon+' '+toAr(p[0]);
       };
@@ -309,7 +309,7 @@ footer b{font-family:var(--serif);font-size:18px;color:var(--ink)}
         'الاسم: '+v('n')+'\n'+
         'الموبايل: '+v('p')+'\n'+
         'تاريخ الوصول: '+arDate(v('d'))+'\n'+
-        'عدد الليالي: '+v('l');
+        'عدد الليالي: '+toAr(v('l'));
       if(v('m')) msg+='\nملاحظات: '+v('m');
       window.open('https://wa.me/201000000000?text='+encodeURIComponent(msg),'_blank');
       var s=document.getElementById('sent'); if(s) s.classList.add('on');
